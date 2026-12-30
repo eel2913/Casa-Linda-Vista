@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Casa Linda Vista | Temporada em Setiba</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --sand: #f4f1ec;
+    --deep: #4a4538;
+    --ink: #2c2924;
+    --muted: #666055;
+    --accent: #7a7259;
+    --gold: #a69977;
+    --radius-card: 20px;
+    --radius-organic: 120px 24px 24px 24px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+  h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+
+  .container { width: min(1160px, 92%); margin: 0 auto; }
+  .section { padding: 84px 0; }
+  .section--sand { background: var(--sand); }
+  .section--deep { background: var(--deep); color: #f6f4ef; }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .eyebrow--gold { color: var(--gold); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+  .btn--primary { background: var(--accent); color: #fff; }
+  .btn--ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+  .btn--full { width: 100%; }
+
+  .demo {
+    background: var(--gold);
+    color: #1f1d19;
+    text-align: center;
+    font-size: .85rem;
+    padding: 6px 12px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e7e2d8;
+  }
+  .topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 74px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  .nav { display: flex; gap: 22px; }
+  .nav a { text-decoration: none; color: var(--ink); font-size: 0.94rem; }
+
+  .hero {
+    position: relative;
+    min-height: 76vh;
+    display: grid;
+    align-items: end;
+    padding: 64px 0;
+    background: url("assets/97764420-ecb5-4571-9254-f4599ab435ac.avif") center 55%/cover no-repeat, var(--deep);
+    color: #fff;
+  }
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(28,25,20,0.22) 0%, rgba(28,25,20,0.78) 100%);
+  }
+  .hero__content { position: relative; max-width: 720px; }
+  .hero__subtitle { margin: 16px 0 24px; font-size: 1.08rem; opacity: 0.95; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .collage { position: relative; }
+  .collage__main { width: 100%; height: 430px; object-fit: cover; background: #e6dfd3; display: block; }
+  .collage__inset {
+    position: absolute;
+    right: -18px;
+    bottom: -24px;
+    width: 54%;
+    height: 220px;
+    object-fit: cover;
+    border: 6px solid var(--sand);
+    background: #e6dfd3;
+  }
+  .rounded-organic { border-radius: var(--radius-organic); }
+  .rounded-card { border-radius: var(--radius-card); }
+  .split__text p { margin-top: 14px; color: var(--muted); }
+  .text-link { display: inline-block; margin-top: 18px; color: var(--accent); font-weight: 600; text-decoration: none; }
+
+  .amenities {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid #dfd8ca;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .amenity span { display: block; color: var(--muted); font-size: 0.9rem; }
+
+  .section__head { max-width: 640px; margin-bottom: 36px; }
+  .section__head p { color: var(--muted); margin-top: 10px; }
+  .section__head--light p { color: #ded9cf; }
+
+  .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .media-card {
+    background: #fff;
+    border: 1px solid #e7e2d8;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+  }
+  .media-card img { width: 100%; height: 220px; object-fit: cover; display: block; background: #e6dfd3; }
+  .media-card__body { padding: 18px; }
+  .media-card__body p { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+
+  .info-card {
+    background: #fff;
+    border: 1px solid #e7e2d8;
+    border-radius: var(--radius-card);
+    padding: 24px;
+  }
+  .info-card h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--deep); }
+  .info-card ul { list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.92rem; }
+  .info-card li::before { content: "• "; color: var(--gold); font-weight: 700; }
+
+  .galeria { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .galeria img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; border-radius: var(--radius-card); background: #e6dfd3; }
+  figcaption { font-size: 0.88rem; margin-top: 6px; color: var(--muted); }
+
+  .deep-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+  .deep-grid img { width: 100%; height: 420px; object-fit: cover; display: block; background: #3b372c; }
+
+  .booking-box {
+    background: var(--sand);
+    border-radius: 28px;
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .booking-box__img { width: 100%; height: 420px; object-fit: cover; display: block; background: #e6dfd3; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; font-weight: 500; }
+  input, select {
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #d5cec0;
+    background: #fff;
+    font-family: inherit;
+  }
+  #aviso { margin-top: 10px; font-size: 0.9rem; color: var(--deep); font-weight: 500; }
+
+  .faq-layout { display: grid; grid-template-columns: 0.85fr 1.3fr; gap: 40px; align-items: start; }
+  .faq-list details { border-bottom: 1px solid #ddd5c7; padding: 18px 0; }
+  .faq-list summary { cursor: pointer; font-weight: 600; list-style: none; }
+  .faq-list p { margin-top: 10px; color: var(--muted); }
+
+  .footer { background: var(--deep); color: #f6f4ef; padding: 64px 0 36px; }
+  .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+  .footer__muted { color: #d6d0c4; font-size: 0.92rem; }
+  .footer ul { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+  .footer a { color: #f6f4ef; text-decoration: none; font-size: 0.92rem; }
+  .footer__bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); color: #c4bdb0; font-size: 0.88rem; }
+
+  .wa-float {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+  }
+
+  @media (max-width: 920px) {
+    .nav { display: none; }
+    .split, .deep-grid, .booking-box, .faq-layout, .footer__grid { grid-template-columns: 1fr; }
+    .cards-4, .amenities, .galeria { grid-template-columns: 1fr 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .booking-box { padding: 20px; }
+    .collage__inset { right: 0; }
+  }
+  @media (max-width: 560px) {
+    .cards-4, .amenities, .galeria { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="demo">Demonstração de site — Casa Linda Vista (Setiba).</div>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a href="#topo" class="brand">Casa Linda Vista</a>
+    <nav class="nav">
+      <a href="#a-casa">A casa</a>
+      <a href="#espacos">Espaços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#regras">Regras</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <a href="#reservar" class="btn btn--primary">Reservar</a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero">
+    <div class="hero__overlay"></div>
+    <div class="container hero__content">
+      <p class="eyebrow eyebrow--gold">Setiba • Aluguel de Temporada</p>
+      <h1>Conforto, acolhimento e uma linda vista</h1>
+      <p class="hero__subtitle">Uso exclusivo para você e sua família descansarem em Setiba, com fácil acesso, estacionamento e acomodação para até 15 pessoas.</p>
+      <div class="hero__actions">
+        <a href="#reservar" class="btn btn--primary">Consultar datas</a>
+        <a href="https://wa.me/5527997155764" target="_blank" rel="noopener" class="btn btn--ghost">Falar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="a-casa" class="section section--sand">
+    <div class="container split">
+      <div class="collage">
+        <img src="assets/b4fece71-583e-4bb9-9eed-dbe1333d5971.avif" alt="Entrada e garagem da Casa Linda Vista" class="collage__main rounded-organic">
+        <img src="assets/74bcb197-b2d0-4e6b-aa65-7e3349bc15d7.avif" alt="Piscina, deck em madeira e terraço da Casa Linda Vista" class="collage__inset rounded-card">
+      </div>
+      <div class="split__text">
+        <p class="eyebrow">Sua casa em Setiba</p>
+        <h2>Próxima da praia e de comércios locais</h2>
+        <p>Nossa casa é preparada com carinho para receber você e sua família. Ao chegar, ela é entregue limpa, organizada e higienizada, pronta para a sua estadia.</p>
+        <p>Localização de fácil acesso, perto de mercados, farmácias e restaurantes.</p>
+        <a href="#galeria" class="text-link">Ver galeria completa →</a>
+      </div>
+    </div>
+    <div class="container amenities">
+      <div class="amenity"><strong>Até 15 pessoas</strong><span>Uso totalmente exclusivo</span></div>
+      <div class="amenity"><strong>Cozinha equipada</strong><span>Com utensílios de churrasco</span></div>
+      <div class="amenity"><strong>Wi-Fi e sinal</strong><span>Bom sinal de celular</span></div>
+      <div class="amenity"><strong>Estacionamento</strong><span>Disponível no local</span></div>
+    </div>
+  </section>
+
+  <section id="espacos" class="section">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Ambientes</p>
+        <h2>Os espaços da casa</h2>
+        <p>Áreas amplas e iluminadas para descansar e reunir o grupo.</p>
+      </div>
+      <div class="cards-4">
+        <article class="media-card">
+          <img src="assets/68d00d73-a71f-4b37-b7e6-c37a9388bbc7.avif" alt="Sala de estar com TV e escada">
+          <div class="media-card__body">
+            <h3>Sala de estar</h3>
+            <p>Ampla, com TV, sofá, escada de acesso e ligação para a varanda.</p>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="assets/2dcf0ee3-1df9-425f-a3a4-70f5786d6643.avif" alt="Quarto com ar-condicionado e prateleiras">
+          <div class="media-card__body">
+            <h3>Quartos</h3>
+            <p>Ambientes arejados e cortinas blackout (1 quarto no 1.º andar sem ar-condicionado).</p>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="assets/479438e2-3011-4194-a0dc-b437d70a4387.avif" alt="Bancada da cozinha com banquetas">
+          <div class="media-card__body">
+            <h3>Área gourmet</h3>
+            <p>Forro em madeira, bancada ampla, mesa longa e cozinha equipada.</p>
+          </div>
+        </article>
+        <article class="media-card">
+          <img src="assets/74bcb197-b2d0-4e6b-aa65-7e3349bc15d7.avif" alt="Terraço com piscina e escada em madeira">
+          <div class="media-card__body">
+            <h3>Terraço e lazer</h3>
+            <p>Área externa com piscina, deck em madeira, poltronas e vista panorâmica.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="section section--sand">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Galeria</p>
+        <h2>Veja antes de vir</h2>
+      </div>
+      <div class="galeria">
+        <figure><a href="assets/c1fce3f8-2405-4216-890b-4a0c83991b4c.avif" target="_blank"><img src="assets/c1fce3f8-2405-4216-890b-4a0c83991b4c.avif" alt="Fachada frontal n.º 35" loading="lazy"></a><figcaption>Fachada frontal (n.º 35)</figcaption></figure>
+        <figure><a href="assets/305e2a2e-adb5-4dbb-9a4c-398f9c09c5e3.avif" target="_blank"><img src="assets/305e2a2e-adb5-4dbb-9a4c-398f9c09c5e3.avif" alt="Lateral externa e jardim" loading="lazy"></a><figcaption>Lateral externa e jardim</figcaption></figure>
+        <figure><a href="assets/305e2a2e-adb5-4dbb-9a4c-398f9c09c5e3_2.avif" target="_blank"><img src="assets/305e2a2e-adb5-4dbb-9a4c-398f9c09c5e3_2.avif" alt="Fachada lateral com jardim" loading="lazy"></a><figcaption>Fachada lateral com jardim</figcaption></figure>
+        <figure><a href="assets/b4fece71-583e-4bb9-9eed-dbe1333d5971.avif" target="_blank"><img src="assets/b4fece71-583e-4bb9-9eed-dbe1333d5971.avif" alt="Entrada principal e garagem" loading="lazy"></a><figcaption>Entrada principal e garagem</figcaption></figure>
+        <figure><a href="assets/02524ffe-dcac-45c1-ac1d-45627fa602d0.jpeg" target="_blank"><img src="assets/02524ffe-dcac-45c1-ac1d-45627fa602d0.jpeg" alt="Porta de entrada e jardim" loading="lazy"></a><figcaption>Porta de entrada e jardim</figcaption></figure>
+        <figure><a href="assets/2298784e-21e9-48c5-be5c-25aabe6aa373.avif" target="_blank"><img src="assets/2298784e-21e9-48c5-be5c-25aabe6aa373.avif" alt="Detalhe da fachada superior" loading="lazy"></a><figcaption>Detalhe da fachada superior</figcaption></figure>
+        <figure><a href="assets/68d00d73-a71f-4b37-b7e6-c37a9388bbc7.avif" target="_blank"><img src="assets/68d00d73-a71f-4b37-b7e6-c37a9388bbc7.avif" alt="Sala de estar com TV e escada" loading="lazy"></a><figcaption>Sala de estar com TV e escada</figcaption></figure>
+        <figure><a href="assets/f0dca55b-8213-431b-baae-938d2034c45b.jpeg" target="_blank"><img src="assets/f0dca55b-8213-431b-baae-938d2034c45b.jpeg" alt="Sala de estar e jantar" loading="lazy"></a><figcaption>Sala de estar e jantar</figcaption></figure>
+        <figure><a href="assets/3043a0e3-638a-43df-b33f-d340641dcd45.avif" target="_blank"><img src="assets/3043a0e3-638a-43df-b33f-d340641dcd45.avif" alt="Mesa de jantar e poltronas" loading="lazy"></a><figcaption>Mesa de jantar e poltronas</figcaption></figure>
+        <figure><a href="assets/7c5cdc13-040d-4383-99c2-ef8a23ef13a9.avif" target="_blank"><img src="assets/7c5cdc13-040d-4383-99c2-ef8a23ef13a9.avif" alt="Corredor superior com guarda-corpo de vidro" loading="lazy"></a><figcaption>Corredor superior com guarda-corpo</figcaption></figure>
+        <figure><a href="assets/2d53107a-1d3b-4d68-83a2-928d80ea4195.avif" target="_blank"><img src="assets/2d53107a-1d3b-4d68-83a2-928d80ea4195.avif" alt="Estar do andar superior" loading="lazy"></a><figcaption>Estar do andar superior</figcaption></figure>
+        <figure><a href="assets/cc9af96d-6c9a-4f26-854c-e4e61bcbf61d.jpeg" target="_blank"><img src="assets/cc9af96d-6c9a-4f26-854c-e4e61bcbf61d.jpeg" alt="Escada interna e pé-direito duplo" loading="lazy"></a><figcaption>Escada interna e pé-direito duplo</figcaption></figure>
+        <figure><a href="assets/cbc011bb-59db-4b80-99d8-4eb450c6c2e9.jpeg" target="_blank"><img src="assets/cbc011bb-59db-4b80-99d8-4eb450c6c2e9.jpeg" alt="Quarto com cama de casal" loading="lazy"></a><figcaption>Quarto com cama de casal</figcaption></figure>
+        <figure><a href="assets/12206167-9234-4583-b3ce-9a97ff04b9d0.avif" target="_blank"><img src="assets/12206167-9234-4583-b3ce-9a97ff04b9d0.avif" alt="Quarto com ar-condicionado e cômoda" loading="lazy"></a><figcaption>Quarto com ar-condicionado e cômoda</figcaption></figure>
+        <figure><a href="assets/af4ada74-758f-4458-9de2-31bff881c22a.avif" target="_blank"><img src="assets/af4ada74-758f-4458-9de2-31bff881c22a.avif" alt="Suíte ampla com ar-condicionado e baú" loading="lazy"></a><figcaption>Suíte ampla com ar-condicionado</figcaption></figure>
+        <figure><a href="assets/d9f36ce3-32e3-4191-bc4a-571cf5daa5ff.avif" target="_blank"><img src="assets/d9f36ce3-32e3-4191-bc4a-571cf5daa5ff.avif" alt="Quarto com cama, ar-condicionado e baú" loading="lazy"></a><figcaption>Quarto com ar-condicionado e baú</figcaption></figure>
+        <figure><a href="assets/1160125c-aa97-4db9-aa84-13ed2b41ecd5.avif" target="_blank"><img src="assets/1160125c-aa97-4db9-aa84-13ed2b41ecd5.avif" alt="Quarto com cómoda em madeira" loading="lazy"></a><figcaption>Quarto com cómoda em madeira</figcaption></figure>
+        <figure><a href="assets/4d146b2a-07c9-4e2f-b001-b777aee9ca9f.avif" target="_blank"><img src="assets/4d146b2a-07c9-4e2f-b001-b777aee9ca9f.avif" alt="Quarto com cama dupla e cortinas" loading="lazy"></a><figcaption>Quarto com cama dupla e cortinas</figcaption></figure>
+        <figure><a href="assets/a9bf2dd7-6ac1-4553-8cac-513fb7ae7445.avif" target="_blank"><img src="assets/a9bf2dd7-6ac1-4553-8cac-513fb7ae7445.avif" alt="Quarto com ar-condicionado e porta em madeira" loading="lazy"></a><figcaption>Quarto com ar-condicionado</figcaption></figure>
+        <figure><a href="assets/4517be90-9fab-4c2e-b7a6-9532ec69a5f0.avif" target="_blank"><img src="assets/4517be90-9fab-4c2e-b7a6-9532ec69a5f0.avif" alt="Quarto com prateleiras embutidas" loading="lazy"></a><figcaption>Quarto com prateleiras embutidas</figcaption></figure>
+        <figure><a href="assets/2dcf0ee3-1df9-425f-a3a4-70f5786d6643.avif" target="_blank"><img src="assets/2dcf0ee3-1df9-425f-a3a4-70f5786d6643.avif" alt="Quarto com cortinas blackout e prateleiras" loading="lazy"></a><figcaption>Quarto com cortinas e prateleiras</figcaption></figure>
+        <figure><a href="assets/794b214e-2e9b-4f88-a480-6366463f449e.avif" target="_blank"><img src="assets/794b214e-2e9b-4f88-a480-6366463f449e.avif" alt="Casa de banho com bancada escura e box" loading="lazy"></a><figcaption>Casa de banho com bancada e box</figcaption></figure>
+        <figure><a href="assets/a78438c6-b060-4fac-9704-745a6b4073a7.jpeg" target="_blank"><img src="assets/a78438c6-b060-4fac-9704-745a6b4073a7.jpeg" alt="Casa de banho com nicho iluminado" loading="lazy"></a><figcaption>Casa de banho com nicho iluminado</figcaption></figure>
+        <figure><a href="assets/30cbfef4-aba4-4c1d-8cf1-73f311d375f4.avif" target="_blank"><img src="assets/30cbfef4-aba4-4c1d-8cf1-73f311d375f4.avif" alt="Casa de banho com revestimento claro" loading="lazy"></a><figcaption>Casa de banho com revestimento claro</figcaption></figure>
+        <figure><a href="assets/da919d39-d427-421b-ba7b-974b569842d0.avif" target="_blank"><img src="assets/da919d39-d427-421b-ba7b-974b569842d0.avif" alt="Casa de banho social" loading="lazy"></a><figcaption>Casa de banho social</figcaption></figure>
+        <figure><a href="assets/ba5c7f7a-6ec4-4dd3-b513-1dcb80876bc6.avif" target="_blank"><img src="assets/ba5c7f7a-6ec4-4dd3-b513-1dcb80876bc6.avif" alt="Acesso à área social" loading="lazy"></a><figcaption>Acesso à área social</figcaption></figure>
+        <figure><a href="assets/479438e2-3011-4194-a0dc-b437d70a4387.avif" target="_blank"><img src="assets/479438e2-3011-4194-a0dc-b437d70a4387.avif" alt="Bancada da cozinha com banquetas" loading="lazy"></a><figcaption>Bancada da cozinha com banquetas</figcaption></figure>
+        <figure><a href="assets/6ed0939d-e418-4bb3-8cfd-01c1a37a4e4c.avif" target="_blank"><img src="assets/6ed0939d-e418-4bb3-8cfd-01c1a37a4e4c.avif" alt="Cozinha, bancada e mesa longa" loading="lazy"></a><figcaption>Cozinha, bancada e mesa longa</figcaption></figure>
+        <figure><a href="assets/a6112b04-65f5-46e6-acb9-3ba7bc6e8854.jpeg" target="_blank"><img src="assets/a6112b04-65f5-46e6-acb9-3ba7bc6e8854.jpeg" alt="Área gourmet, cozinha e mesa" loading="lazy"></a><figcaption>Área gourmet, cozinha e mesa</figcaption></figure>
+        <figure><a href="assets/e50911fc-a3d5-4f1a-9637-d806a8d030d8.jpeg" target="_blank"><img src="assets/e50911fc-a3d5-4f1a-9637-d806a8d030d8.jpeg" alt="Bancada com banquetas" loading="lazy"></a><figcaption>Bancada com banquetas</figcaption></figure>
+        <figure><a href="assets/bd98f62d-1d47-4826-a028-95ab9a0d747c.jpeg" target="_blank"><img src="assets/bd98f62d-1d47-4826-a028-95ab9a0d747c.jpeg" alt="Mesa de jantar e espaço gourmet" loading="lazy"></a><figcaption>Mesa de jantar e espaço gourmet</figcaption></figure>
+        <figure><a href="assets/3b424e90-9c8e-4554-9443-2b8af51e2843.avif" target="_blank"><img src="assets/3b424e90-9c8e-4554-9443-2b8af51e2843.avif" alt="Varanda com mesa longa e estores" loading="lazy"></a><figcaption>Varanda com mesa longa e estores</figcaption></figure>
+        <figure><a href="assets/64d4dfb1-0955-4cc5-96a7-c207a75774d8.avif" target="_blank"><img src="assets/64d4dfb1-0955-4cc5-96a7-c207a75774d8.avif" alt="Poltronas, mesa e vista lateral" loading="lazy"></a><figcaption>Poltronas, mesa e vista lateral</figcaption></figure>
+        <figure><a href="assets/4b3a19d2-ed1d-4393-b207-85b8e37e200c.avif" target="_blank"><img src="assets/4b3a19d2-ed1d-4393-b207-85b8e37e200c.avif" alt="Varanda envidraçada com freezer" loading="lazy"></a><figcaption>Varanda envidraçada com freezer</figcaption></figure>
+        <figure><a href="assets/0e75ef13-dcb3-4ee5-a7ac-763cf30630ed.jpeg" target="_blank"><img src="assets/0e75ef13-dcb3-4ee5-a7ac-763cf30630ed.jpeg" alt="Varanda envidraçada com vista" loading="lazy"></a><figcaption>Varanda envidraçada com vista</figcaption></figure>
+        <figure><a href="assets/b08dbb4d-d07d-4b40-b3f3-c50e9066081f.avif" target="_blank"><img src="assets/b08dbb4d-d07d-4b40-b3f3-c50e9066081f.avif" alt="Vista interna da cozinha e freezer" loading="lazy"></a><figcaption>Vista interna da cozinha e freezer</figcaption></figure>
+        <figure><a href="assets/4b5fe6f2-f6aa-4d38-9b04-736abe75d5be.avif" target="_blank"><img src="assets/4b5fe6f2-f6aa-4d38-9b04-736abe75d5be.avif" alt="Terraço com piscina e deck" loading="lazy"></a><figcaption>Terraço com piscina e deck</figcaption></figure>
+        <figure><a href="assets/74bcb197-b2d0-4e6b-aa65-7e3349bc15d7.avif" target="_blank"><img src="assets/74bcb197-b2d0-4e6b-aa65-7e3349bc15d7.avif" alt="Piscina e escada em madeira no terraço" loading="lazy"></a><figcaption>Piscina e escada em madeira</figcaption></figure>
+        <figure><a href="assets/328fd5be-43d3-4f66-8414-95dca20f521c.jpeg" target="_blank"><img src="assets/328fd5be-43d3-4f66-8414-95dca20f521c.jpeg" alt="Vista lateral do terraço" loading="lazy"></a><figcaption>Vista lateral do terraço</figcaption></figure>
+        <figure><a href="assets/97764420-ecb5-4571-9254-f4599ab435ac.avif" target="_blank"><img src="assets/97764420-ecb5-4571-9254-f4599ab435ac.avif" alt="Terraço com vista para o mar" loading="lazy"></a><figcaption>Terraço com vista para o mar</figcaption></figure>
+        <figure><a href="assets/97764420-ecb5-4571-9254-f4599ab435ac_2.avif" target="_blank"><img src="assets/97764420-ecb5-4571-9254-f4599ab435ac_2.avif" alt="Piscina no terraço e vista do mar" loading="lazy"></a><figcaption>Piscina no terraço e vista do mar</figcaption></figure>
+        <figure><a href="assets/1d3b252c-1b5d-4078-bc28-4337ee2ef11c.jpeg" target="_blank"><img src="assets/1d3b252c-1b5d-4078-bc28-4337ee2ef11c.jpeg" alt="Vista panorâmica de Setiba" loading="lazy"></a><figcaption>Vista panorâmica de Setiba</figcaption></figure>
+        <figure><a href="assets/1d3b252c-1b5d-4078-bc28-4337ee2ef11c_2.jpeg" target="_blank"><img src="assets/1d3b252c-1b5d-4078-bc28-4337ee2ef11c_2.jpeg" alt="Vista aberta da região" loading="lazy"></a><figcaption>Vista aberta da região</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="regras" class="section">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Convivência e cuidado</p>
+        <h2>Regras da casa</h2>
+        <p>Nosso objetivo é que todos possam desfrutar da casa com conforto e respeito.</p>
+      </div>
+      <div class="cards-4">
+        <article class="info-card">
+          <h3>Organização</h3>
+          <ul>
+            <li>Entregar a casa organizada (não é necessário faxina profunda).</li>
+            <li>Não deixar louças sujas na pia.</li>
+            <li>Não deixar lixo nos banheiros ou dentro de casa; use as lixeiras externas da frente ou da lavanderia.</li>
+            <li>Evitar arrastar móveis ou encostar objetos úmidos nas paredes.</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h3>Hóspedes e som</h3>
+          <ul>
+            <li>Não é permitido receber visitantes ou exceder o número de pessoas reservado.</li>
+            <li>Hóspedes excedentes estão sujeitos a multa conforme contrato.</li>
+            <li>Não é permitido som alto ou festas.</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h3>Areia e móveis</h3>
+          <ul>
+            <li>Retire a areia do corpo e dos pés antes de entrar; use o chuveiro externo.</li>
+            <li>Não sentar molhado nos sofás, camas ou móveis de madeira.</li>
+            <li>Não comer ou pular nos sofás e camas; atenção aos tapetes.</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h3>Pets</h3>
+          <ul>
+            <li>Aceitamos pets apenas na área externa.</li>
+            <li>Não é permitido animais de estimação dentro da casa.</li>
+            <li>Sem acesso aos sofás, camas ou tapetes.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--deep">
+    <div class="container">
+      <div class="section__head section__head--light">
+        <p class="eyebrow eyebrow--gold">Setiba</p>
+        <h2>Do sol na varanda à noite em família</h2>
+        <p>Espaço envidraçado, mesa longa e vista panorâmica do litoral.</p>
+      </div>
+      <div class="deep-grid">
+        <img src="assets/97764420-ecb5-4571-9254-f4599ab435ac_2.avif" alt="Piscina no terraço e vista para o mar" class="rounded-organic">
+        <img src="assets/1d3b252c-1b5d-4078-bc28-4337ee2ef11c.jpeg" alt="Vista panorâmica de Setiba" class="rounded-card">
+      </div>
+    </div>
+  </section>
+
+  <section id="reservar" class="section">
+    <div class="container booking-box">
+      <img src="assets/3b424e90-9c8e-4554-9443-2b8af51e2843.avif" alt="Varanda com mesa longa e estores da Casa Linda Vista" class="booking-box__img rounded-organic">
+      <form id="reservaForm">
+        <p class="eyebrow">Reserva direta</p>
+        <h2>Faça sua reserva</h2>
+        <p>Preencha as datas e escolha com quem falar. A mensagem é copiada para você colar no WhatsApp.</p>
+        <div class="form-grid">
+          <label>Entrada<input type="date" id="checkin" required></label>
+          <label>Saída<input type="date" id="checkout" required></label>
+          <label>Hóspedes<input type="number" id="guests" min="1" max="15" value="6"></label>
+          <label>Atendimento
+            <select id="contato">
+              <option value="5527997155764">Karoline — (27) 99715-5764</option>
+              <option value="5527999822911">Karina — (27) 99982-2911</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Copiar e abrir o WhatsApp</button>
+        <p id="aviso" role="status"></p>
+        <a href="https://www.airbnb.com.br" target="_blank" rel="noopener" class="text-link">Prefere o Airbnb? Acessar Airbnb.com.br →</a>
+      </form>
+    </div>
+  </section>
+
+  <section id="faq" class="section section--sand">
+    <div class="container faq-layout">
+      <div>
+        <p class="eyebrow">Dúvidas comuns</p>
+        <h2>Antes de fazer a mala</h2>
+      </div>
+      <div class="faq-list">
+        <details open><summary>A casa é de uso exclusivo? Quantas pessoas acomoda?</summary><p>Sim, o uso é totalmente exclusivo e acomoda confortavelmente até 15 pessoas.</p></details>
+        <details><summary>Há ar-condicionado em todos os quartos?</summary><p>Apenas um quarto (no primeiro andar) não possui ar-condicionado.</p></details>
+        <details><summary>Fornecem roupa de cama e banho?</summary><p>Não. Traga suas roupas de cama e toalhas.</p></details>
+        <details><summary>A cozinha é equipada? Tem itens para churrasco?</summary><p>Sim, a cozinha é totalmente equipada e há utensílios para churrasco.</p></details>
+        <details><summary>Há mínimo de diárias?</summary><p>Sim: mínimo de 2 diárias para finais de semana e 5 diárias em datas especiais.</p></details>
+        <details><summary>Quais documentos são necessários e há contrato?</summary><p>Sim, é necessário assinar contrato de locação e enviar documento de identificação com foto, comprovante de renda e comprovante de endereço. Não há caução fixa, mas danos ou quebras são cobrados conforme contrato.</p></details>
+        <details><summary>Como funciona o check-in e o check-out?</summary><p>O check-in é feito pessoalmente pelo anfitrião. Check-in antecipado ou check-out tardio são possíveis mediante avaliação e combinação prévia.</p></details>
+        <details><summary>Qual é a política de cancelamento?</summary><p>Reembolso integral para cancelamentos com pelo menos 30 dias de antecedência do check-in; reembolso de 40% entre 7 e 30 dias antes do check-in.</p></details>
+        <details><summary>A casa possui piscina?</summary><p>Consulte a disponibilidade e condições diretamente pelo WhatsApp no momento da reserva.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <h3 style="font-size:1.8rem; margin-bottom:8px;">Casa Linda Vista</h3>
+        <p class="footer__muted">Aluguel de temporada em Setiba.</p>
+        <p class="footer__muted">Instagram: @casadepraialindavista</p>
+      </div>
+      <div>
+        <h4>Contatos</h4>
+        <ul>
+          <li><a href="https://wa.me/5527997155764" target="_blank" rel="noopener">Karoline: (27) 99715-5764</a></li>
+          <li><a href="https://wa.me/5527999822911" target="_blank" rel="noopener">Karina: (27) 99982-2911</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul>
+          <li><a href="#a-casa">A casa</a></li>
+          <li><a href="#espacos">Espaços</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#regras">Regras</a></li>
+          <li><a href="#faq">Dúvidas comuns</a></li>
+          <li><a href="#reservar">Reservar</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>Casa Linda Vista • Setiba — Esperamos você!</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5527997155764" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">WA</a>
+
+<script>
+const br = v => v.split("-").reverse().join("/");
+document.getElementById("reservaForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value;
+  const fone = v("contato");
+  const msg = `Olá! Gostaria de consultar a Casa Linda Vista (Setiba):
+Entrada: ${br(v("checkin"))}
+Saída: ${br(v("checkout"))}
+Hóspedes: ${v("guests")}`;
+  const aviso = document.getElementById("aviso");
+  const copia = navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject();
+  copia.then(
+    () => aviso.textContent = "Mensagem copiada. Cole na conversa.",
+    () => aviso.textContent = msg
+  );
+  window.open(`https://wa.me/${fone}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+CASA LINDA VISTA — LISTA DE FOTOS UTILIZADAS NO index.html
+Total de arquivos: 43
+Coloque cada arquivo abaixo dentro da pasta assets/ (junto ao index.html):
+
+- 02524ffe-dcac-45c1-ac1d-45627fa602d0.jpeg
+- 0e75ef13-dcb3-4ee5-a7ac-763cf30630ed.jpeg
+- 1160125c-aa97-4db9-aa84-13ed2b41ecd5.avif
+- 12206167-9234-4583-b3ce-9a97ff04b9d0.avif
+- 1d3b252c-1b5d-4078-bc28-4337ee2ef11c.jpeg
+- 1d3b252c-1b5d-4078-bc28-4337ee2ef11c_2.jpeg
+- 2298784e-21e9-48c5-be5c-25aabe6aa373.avif
+- 2d53107a-1d3b-4d68-83a2-928d80ea4195.avif
+- 2dcf0ee3-1df9-425f-a3a4-70f5786d6643.avif
+- 3043a0e3-638a-43df-b33f-d340641dcd45.avif
+- 305e2a2e-adb5-4dbb-9a4c-398f9c09c5e3.avif
+- 305e2a2e-adb5-4dbb-9a4c-398f9c09c5e3_2.avif
+- 30cbfef4-aba4-4c1d-8cf1-73f311d375f4.avif
+- 328fd5be-43d3-4f66-8414-95dca20f521c.jpeg
+- 3b424e90-9c8e-4554-9443-2b8af51e2843.avif
+- 4517be90-9fab-4c2e-b7a6-9532ec69a5f0.avif
+- 479438e2-3011-4194-a0dc-b437d70a4387.avif
+- 4b3a19d2-ed1d-4393-b207-85b8e37e200c.avif
+- 4b5fe6f2-f6aa-4d38-9b04-736abe75d5be.avif
+- 4d146b2a-07c9-4e2f-b001-b777aee9ca9f.avif
+- 64d4dfb1-0955-4cc5-96a7-c207a75774d8.avif
+- 68d00d73-a71f-4b37-b7e6-c37a9388bbc7.avif
+- 6ed0939d-e418-4bb3-8cfd-01c1a37a4e4c.avif
+- 74bcb197-b2d0-4e6b-aa65-7e3349bc15d7.avif
+- 794b214e-2e9b-4f88-a480-6366463f449e.avif
+- 7c5cdc13-040d-4383-99c2-ef8a23ef13a9.avif
+- 97764420-ecb5-4571-9254-f4599ab435ac.avif
+- 97764420-ecb5-4571-9254-f4599ab435ac_2.avif
+- a6112b04-65f5-46e6-acb9-3ba7bc6e8854.jpeg
+- a78438c6-b060-4fac-9704-745a6b4073a7.jpeg
+- a9bf2dd7-6ac1-4553-8cac-513fb7ae7445.avif
+- af4ada74-758f-4458-9de2-31bff881c22a.avif
+- b08dbb4d-d07d-4b40-b3f3-c50e9066081f.avif
+- b4fece71-583e-4bb9-9eed-dbe1333d5971.avif
+- ba5c7f7a-6ec4-4dd3-b513-1dcb80876bc6.avif
+- bd98f62d-1d47-4826-a028-95ab9a0d747c.jpeg
+- c1fce3f8-2405-4216-890b-4a0c83991b4c.avif
+- cbc011bb-59db-4b80-99d8-4eb450c6c2e9.jpeg
+- cc9af96d-6c9a-4f26-854c-e4e61bcbf61d.jpeg
+- d9f36ce3-32e3-4191-bc4a-571cf5daa5ff.avif
+- da919d39-d427-421b-ba7b-974b569842d0.avif
+- e50911fc-a3d5-4f1a-9637-d806a8d030d8.jpeg
+- f0dca55b-8213-431b-baae-938d2034c45b.jpeg
